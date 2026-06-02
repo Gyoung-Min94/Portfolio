@@ -1,15 +1,21 @@
 package com.km.erp.erpcore.foundation;
 
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@RestController
+@Controller
 @RequestMapping("/employees")
 public class EmployeeController {
 
     private final List<EmployeeDto> employees = new ArrayList<>();
+
+    @GetMapping("/test")
+    public String test() {
+        return "employeeList";
+    }
 
     @PostMapping
     public String save(@RequestBody EmployeeDto dto) {
